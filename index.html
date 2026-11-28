@@ -1,200 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <title>Crew Sales Calculator</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #10243a; --blue: #2463eb; --ink: #172536;
-      --muted: #65758a; --line: #e2e8f0; --bg: #f3f6fa;
-      --green: #087443; --red: #b42318;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 28px 16px;
-      background: radial-gradient(circle at top left, #e3edff 0, transparent 34%), var(--bg);
-      color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-    }
-    .wrap { width: min(760px, 100%); margin: 0 auto; }
-    header { margin: 8px 0 24px; }
-    .eyebrow { color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 8px 0 6px; color: var(--navy); font-size: clamp(1.8rem, 5vw, 2.55rem); letter-spacing: -.04em; }
-    header p { margin: 0; color: var(--muted); line-height: 1.5; }
-    .panel {
-      background: white; border: 1px solid var(--line); border-radius: 20px;
-      padding: clamp(18px, 4vw, 30px); box-shadow: 0 14px 40px #1c355414;
-    }
-    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .field { min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    label { display: block; margin-bottom: 8px; font-size: .91rem; font-weight: 750; color: #26384c; }
-    .hint { display: block; margin-top: 6px; color: var(--muted); font-size: .78rem; line-height: 1.4; }
-    input, textarea {
-      width: 100%; border: 1.5px solid #d7e0eb; border-radius: 11px;
-      background: #fbfcfe; color: var(--ink); padding: 13px 14px;
-      font: inherit; font-size: 1rem; outline: none; transition: border .15s, box-shadow .15s;
-    }
-    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #2463eb1c; background: white; }
-    textarea { min-height: 92px; resize: vertical; }
-    .rate {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 11px;
-      background: #f7f9fc; font-weight: 750;
-    }
-    .rate small { color: var(--muted); font-weight: 550; }
-    .actions { display: flex; gap: 10px; margin-top: 22px; }
-    button {
-      border: 0; border-radius: 11px; padding: 13px 18px; font: inherit;
-      font-weight: 750; cursor: pointer; transition: transform .12s, opacity .12s;
-    }
-    button:active { transform: translateY(1px); }
-    .primary { flex: 1; background: var(--blue); color: white; }
-    .secondary { background: #edf2f8; color: #33465d; }
-    .error { display: none; margin-top: 14px; color: var(--red); font-size: .88rem; font-weight: 650; }
-    .results { margin-top: 22px; }
-    .results h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--navy); }
-    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .result {
-      padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff;
-      min-width: 0;
-    }
-    .result .name { color: var(--muted); font-size: .78rem; font-weight: 750; }
-    .result output { display: block; margin-top: 8px; color: var(--navy); font-size: clamp(1.15rem, 3.5vw, 1.65rem); font-weight: 850; overflow-wrap: anywhere; }
-    .result .formula { margin-top: 5px; color: #8491a2; font-size: .72rem; line-height: 1.35; }
-    .note { margin: 14px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
-    footer { text-align: center; margin: 18px 0 0; color: #8390a0; font-size: .76rem; }
-    @media (max-width: 560px) {
-      body { padding: 20px 12px; }
-      .fields { grid-template-columns: 1fr; gap: 15px; }
-      .field.full { grid-column: auto; }
-      .result-grid { grid-template-columns: 1fr; }
-      .result { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
-      .result output { margin: 0; text-align: right; }
-      .result .formula { grid-column: 1 / -1; }
-      .actions { flex-direction: column; }
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">For Reports</div>
-      <h1>Service Manager Calculator</h1>
-      <p>by : FEBY.</p>
-    </header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#DA291C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SM/SL Calculator"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>SM/SL Calculator</title>
+<style>
+:root{--red:#DA291C;--yellow:#FFC72C;--ink:#252525;--muted:#6b7280;--line:#eadfd8;--bg:#fff8ec}*{box-sizing:border-box}body{margin:0;padding:20px 12px;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:700px;margin:auto}.head{text-align:center;margin:8px 0 20px}.tag{display:inline-block;background:var(--yellow);padding:6px 13px;border-radius:30px;color:#7a1710;font-size:12px;font-weight:900;letter-spacing:.1em}h1{color:var(--red);font-size:clamp(28px,6vw,38px);margin:12px 0 4px;font-weight:950}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 25px #63201510}h2{font-size:17px;margin:0 0 13px}.choices,.grid,.results{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice{border:2px solid var(--line);border-radius:14px;padding:20px 10px;background:white;font-weight:900;font-size:18px}.choice:focus,.choice:hover{border-color:var(--red);background:#fff0ed;color:var(--red)}.choice small{display:block;color:#777;font-size:11px;margin-top:4px}label{display:block;font-size:13px;font-weight:800;margin:0 0 6px}input,textarea{width:100%;padding:13px;border:1.5px solid #ddd2ca;border-radius:11px;font:inherit;background:#fff}textarea{min-height:75px;resize:vertical}.field{min-width:0}.full{grid-column:1/-1}.hint,.note{font-size:11px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:9px;margin-top:14px}button{cursor:pointer;font:inherit}.action{background:#fff0ed;color:var(--red);border:0;border-radius:10px;padding:11px 15px;font-weight:800}.result{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fffdf9}.result[hidden],[hidden]{display:none!important}.name{font-size:12px;color:var(--muted);font-weight:800}.value{font-size:clamp(18px,4vw,23px);font-weight:950;margin-top:5px;overflow-wrap:anywhere}.live{float:right;color:#287547;font-size:11px;font-weight:800}.error{display:none;color:#b42318;font-size:12px;font-weight:700;margin-top:10px}details.fold{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdf9;margin-top:10px}details.fold>summary{cursor:pointer;font-weight:900;color:var(--red);list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary:after{content:"＋";float:right;color:var(--red)}details.fold[open]>summary:after{content:"−"}.subfold{margin-top:10px!important}.line-list{font-size:13px;color:var(--muted);white-space:pre-line;margin-top:7px}.calc-total{font-weight:900;color:var(--red);margin-top:8px}@media(max-width:520px){.grid,.results{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}}
+</style></head><body><main><header class="head"><span class="tag">FOR CHECKLIST REPORTS</span><h1>SM/SL CALCULATOR</h1></header>
+<section class="card" id="chooser"><h2>What do you want to calculate?</h2><div class="choices"><button class="choice" id="target">TARGET<small>Projected performance</small></button><button class="choice" id="actual">ACTUAL<small>Recorded performance</small></button></div></section>
+<section class="card" id="calc" hidden><h2 id="modeTitle"></h2><div class="grid">
+<div class="field" id="acField"><label>Average Count — Projected AC</label><input id="ac" type="number" min="0" step="any" placeholder="Projected AC"></div>
+<div class="field full" id="salesField" hidden><label>Actual Sales (₱)</label><input id="sales" type="number" min="0" step="any" placeholder="Actual sales"></div>
+<div class="field full"><label>Guest Count — <span id="gcLabel">Projected GC</span></label><textarea id="gc" placeholder="Example: 25, 30, 18, 22"></textarea><div class="hint">Up to 16 numbers, separated by commas.</div></div>
+<div class="field"><label>Crew Rate — Average Crew Rate (₱)</label><input id="rate" type="number" min="0" step="any" placeholder="Average crew rate"></div>
+<div class="field"><label>Crew Total Hours</label><input id="hours" type="number" min="0" step="any" placeholder="Crew total hours"></div></div>
+<div class="actions"><button class="action" id="back">Change type</button><button class="action" id="clear">Clear inputs</button></div><div class="error" id="error"></div></section>
+<section class="card" id="panel" hidden aria-live="polite"><h2>Results <span class="live">● LIVE</span></h2><div class="results">
+<div class="result" id="rSales" hidden><div class="name" id="salesName">SALES</div><div class="value" id="vSales"></div></div>
+<div class="result" id="rAc" hidden><div class="name">AC</div><div class="value" id="vAc"></div></div>
+<div class="result" id="rGc" hidden><div class="name">GC — TOTAL</div><div class="value" id="vGc"></div></div>
+<div class="result" id="rLabor" hidden><div class="name">CREW LABOR (₱)</div><div class="value" id="vLabor"></div></div>
+<div class="result" id="rPct" hidden><div class="name">CREW LABOR (%)</div><div class="value" id="vPct"></div></div>
+<div class="result" id="rGcpch" hidden><div class="name">GCPCH</div><div class="value" id="vGcpch"></div></div>
+<div class="result" id="rRaw" hidden><div class="name">RAW WASTE (0.20%)</div><div class="value" id="vRaw"></div></div>
+<div class="result" id="rComplete" hidden><div class="name">COMPLETE WASTE (0.05%)</div><div class="value" id="vComplete"></div></div></div><p class="note">Only results with enough valid inputs appear. Waste uses projected sales in TARGET and actual sales in ACTUAL.</p></section>
 
-    <section class="panel" aria-label="Calculator">
-      <div class="fields">
+<section class="card" id="smSection">
+  <details class="fold">
+    <summary>SM</summary>
+    <details class="fold subfold">
+      <summary>PEAK</summary>
+      <div class="grid" style="margin-top:12px">
         <div class="field">
-          <label for="ac">AC (Average Count)</label>
-          <input id="ac" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter AC">
-          <span class="hint">Enter Projected AC.</span>
+          <label>GC for Front</label>
+          <textarea id="peakFront" placeholder="Example: 25, 30, 18, 22"></textarea>
+          <div class="hint">Enter up to 16 numbers separated by commas.</div>
+          <div class="line-list" id="frontLines"></div>
+          <div class="calc-total" id="frontTotal">Total: —</div>
         </div>
         <div class="field">
-          <label for="hours">Crew Total HR</label>
-          <input id="hours" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter total crew hours">
-          <span class="hint">Enter total crew hours.</span>
-        </div>
-        <div class="field full">
-          <label for="gc">GC (Guest Count)</label>
-          <textarea id="gc" inputmode="decimal" placeholder="Example: 12, 15, 8.5, 10 ..."></textarea>
-          <span class="hint">Enter GC. Separate with Comma.</span>
-        </div>
-        <div class="field full">
-          <label>Crew Rate</label>
-          <div class="rate"><span>68.75</span><small>Fixed rate per crew hour</small></div>
+          <label>GC for DT</label>
+          <textarea id="peakDt" placeholder="Example: 12, 15, 20"></textarea>
+          <div class="hint">Enter up to 16 numbers separated by commas.</div>
+          <div class="line-list" id="dtLines"></div>
+          <div class="calc-total" id="dtTotal">Total: —</div>
         </div>
       </div>
-
-      <div class="actions">
-        <button class="primary" id="calculate" type="button">Calculate results</button>
-        <button class="secondary" id="reset" type="button">Reset</button>
+    </details>
+    <details class="fold subfold">
+      <summary>SALES</summary>
+      <div class="field" style="margin-top:12px">
+        <label>Shared AC</label>
+        <input id="smAc" type="number" min="0" step="any" placeholder="Enter AC used for both MDS and DT">
       </div>
-      <div class="error" id="error" role="alert"></div>
-
-      <section class="results" aria-live="polite">
-        <h2>Your results</h2>
-        <div class="result-grid">
-          <div class="result">
-            <div><div class="name">Total GC</div><div class="formula"> Total GC </div></div>
-            <output id="totalGc">—</output>
-          </div>
-          <div class="result">
-            <div><div class="name">Sales</div><div class="formula">AC × Total GC</div></div>
-            <output id="sales">—</output>
-          </div>
-          <div class="result">
-            <div><div class="name">Labor</div><div class="formula">(Crew HR × 68.75 ÷ Sales) × 100</div></div>
-            <output id="labor">—</output>
-          </div>
-          <div class="result">
-            <div><div class="name">GCPCH</div><div class="formula">Total GC ÷ Crew Total HR</div></div>
-            <output id="gcpch">—</output>
-          </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field">
+          <label>MDS GC</label>
+          <textarea id="mdsGc" placeholder="Enter MDS GC numbers, separated by commas"></textarea>
+          <div class="hint">Enter up to 16 numbers separated by commas.</div>
+          <div class="line-list" id="mdsLines"></div>
+          <div class="calc-total" id="mdsTotal">MDS SALES: —</div>
         </div>
-        <p class="note">Labor is shown as a percentage. GCPCH is GC per crew hour.</p>
-      </section>
-    </section>
-    <footer>Simple. HEHE</footer>
-  </main>
+        <div class="field">
+          <label>DT GC</label>
+          <textarea id="salesDtGc" placeholder="Enter DT GC numbers, separated by commas"></textarea>
+          <div class="hint">Enter up to 16 numbers separated by commas.</div>
+          <div class="line-list" id="salesDtLines"></div>
+          <div class="calc-total" id="salesDtTotal">DT SALES: —</div>
+        </div>
+      </div>
+    </details>
+  </details>
+</section>
 
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const money = new Intl.NumberFormat("en-PH", {style: "currency", currency: "PHP",maximumFractionDigits: 2});
-    const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+<section class="card" id="othersSection">
+  <details class="fold">
+    <summary>OTHERS</summary>
+    <div class="grid" style="margin-top:12px">
+      <div class="field">
+        <label>3IQ</label>
+        <input id="threeIq" type="number" min="0" step="any" placeholder="Enter 3IQ">
+      </div>
+      <div class="field">
+        <label>MTD</label>
+        <input id="mtd" type="number" min="0" step="any" placeholder="Enter MTD">
+      </div>
+      <div class="field">
+        <label>Trend Days</label>
+        <input id="trendDays" type="number" min="0" step="any" placeholder="Enter days for trend">
+      </div>
+      <div class="field">
+        <label>Target Days</label>
+        <input id="targetDays" type="number" min="0" step="any" placeholder="Enter days for target average">
+      </div>
+      <div class="field">
+        <label>Actual Days</label>
+        <input id="actualDays" type="number" min="0" step="any" placeholder="Enter days for actual average">
+      </div>
+      <div class="field">
+        <label>Remaining Days</label>
+        <input id="remainingDays" type="number" min="0" step="any" placeholder="Enter remaining days">
+      </div>
+    </div>
+    <div class="results" style="margin-top:12px">
+      <div class="result" id="rTrend" hidden><div class="name">TREND</div><div class="value" id="vTrend"></div></div>
+      <div class="result" id="rTargetDaily" hidden><div class="name">TARGET AVERAGE DAILY</div><div class="value" id="vTargetDaily"></div></div>
+      <div class="result" id="rActualDaily" hidden><div class="name">ACTUAL AVERAGE DAILY</div><div class="value" id="vActualDaily"></div></div>
+      <div class="result" id="rNeedDaily" hidden><div class="name">NEED DAILY TO HIT 3IQ</div><div class="value" id="vNeedDaily"></div></div>
+    </div>
+  </details>
+</section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),money=new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP",maximumFractionDigits:2}),fmt=new Intl.NumberFormat("en-PH",{maximumFractionDigits:2});let mode=null;
+const ids=["rSales","rAc","rGc","rLabor","rPct","rGcpch","rRaw","rComplete"];
+const val=id=>$(id).value.trim()===""?null:Number($(id).value);
+function put(card,out,text){$(card).hidden=text===null;if(text!==null)$(out).textContent=text}
+function update(){ids.forEach(id=>$(id).hidden=true);$("error").style.display="none";let gc=null,s=$("gc").value.trim();
+if(s){let a=s.split(",").map(x=>x.trim());if(a.length>16||a.some(x=>x===""||!Number.isFinite(Number(x))||Number(x)<0)){$("error").textContent="Enter up to 16 valid, non-negative GC numbers separated by commas.";$("error").style.display="block"}else gc=a.reduce((t,x)=>t+Number(x),0)}
+let rate=val("rate"),hours=val("hours"),labor=rate!==null&&hours!==null&&rate>=0&&hours>=0?rate*hours:null,sales=null;
+if(mode==="target"){let ac=val("ac");if(ac!==null&&ac>=0&&gc!==null)sales=ac*gc}else{let actual=val("sales");if(actual!==null&&actual>=0)sales=actual}
+if(gc!==null)put("rGc","vGc",fmt.format(gc));if(sales!==null)put("rSales","vSales",money.format(sales));
+if(mode==="actual"&&sales!==null&&gc!==null&&gc>0)put("rAc","vAc",fmt.format(sales/gc));
+if(labor!==null)put("rLabor","vLabor",money.format(labor));if(labor!==null&&sales!==null&&sales>0)put("rPct","vPct",fmt.format(labor/sales*100)+"%");
+if(gc!==null&&hours!==null&&hours>0)put("rGcpch","vGcpch",fmt.format(gc/hours));
+if(mode==="target"&&sales!==null){put("rRaw","vRaw",money.format(sales*.002));put("rComplete","vComplete",money.format(sales*.0005))}
+$("panel").hidden=!ids.some(id=>!$(id).hidden)}
+function choose(m){mode=m;$("chooser").hidden=true;$("calc").hidden=false;$("panel").hidden=true;$("modeTitle").textContent=m.toUpperCase();$("acField").hidden=m!=="target";$("salesField").hidden=m!=="actual";$("gcLabel").textContent=m==="target"?"Projected GC":"Actual GC";$("salesName").textContent=m==="target"?"PROJECTED SALES":"ACTUAL SALES";update()}
+function clear(){["ac","sales","gc","rate","hours"].forEach(id=>$(id).value="");update()}
+$("target").onclick=()=>choose("target");$("actual").onclick=()=>choose("actual");$("back").onclick=()=>{$("chooser").hidden=false;$("calc").hidden=true;$("panel").hidden=true;mode=null};$("clear").onclick=clear;["ac","sales","gc","rate","hours"].forEach(id=>$(id).addEventListener("input",update));
 
-    function showError(message) {
-      $("error").textContent = message;
-      $("error").style.display = "block";
-    }
-    function clearError() {
-      $("error").textContent = "";
-      $("error").style.display = "none";
-    }
-    function calculate() {
-      clearError();
-      const acText = $("ac").value.trim();
-      const hoursText = $("hours").value.trim();
-      const gcText = $("gc").value.trim();
+function readList(id){
+  const raw=$(id).value.trim();
+  if(!raw) return {values:null,total:null,valid:true};
+  const parts=raw.split(",").map(x=>x.trim());
+  if(parts.length>16 || parts.some(x=>x==="" || !Number.isFinite(Number(x)) || Number(x)<0))
+    return {values:null,total:null,valid:false};
+  const values=parts.map(Number);
+  return {values,total:values.reduce((a,b)=>a+b,0),valid:true};
+}
+function updateList(inputId,linesId,totalId,label){
+  const data=readList(inputId);
+  $(linesId).textContent=data.valid && data.values ? data.values.map((v,i)=>(i+1)+". "+fmt.format(v)).join("\\n") : "";
+  $(totalId).textContent=label+": "+(data.valid && data.total!==null ? fmt.format(data.total) : "—");
+}
+function updateSM(){
+  updateList("peakFront","frontLines","frontTotal","Total");
+  updateList("peakDt","dtLines","dtTotal","Total");
+  const ac=val("smAc");
+  const mds=readList("mdsGc"),dt=readList("salesDtGc");
+  $("mdsLines").textContent=mds.valid && mds.values ? mds.values.map((v,i)=>(i+1)+". "+fmt.format(v)).join("\\n") : "";
+  $("salesDtLines").textContent=dt.valid && dt.values ? dt.values.map((v,i)=>(i+1)+". "+fmt.format(v)).join("\\n") : "";
+  $("mdsTotal").textContent="MDS SALES: "+(ac!==null && ac>=0 && mds.valid && mds.total!==null ? money.format(ac*mds.total) : "—");
+  $("salesDtTotal").textContent="DT SALES: "+(ac!==null && ac>=0 && dt.valid && dt.total!==null ? money.format(ac*dt.total) : "—");
+}
+function updateOthers(){
+  const iq=val("threeIq"),mtd=val("mtd"),td=val("trendDays"),tgd=val("targetDays"),ad=val("actualDays"),rd=val("remainingDays");
+  const actualDaily=mtd!==null && mtd>=0 && ad!==null && ad>0 ? mtd/ad : null;
+  put("rTrend","vTrend",actualDaily!==null && td!==null && td>=0 ? fmt.format(actualDaily*td) : null);
+  put("rTargetDaily","vTargetDaily",iq!==null && iq>=0 && tgd!==null && tgd>0 ? fmt.format(iq/tgd) : null);
+  put("rActualDaily","vActualDaily",actualDaily!==null ? fmt.format(actualDaily) : null);
+  put("rNeedDaily","vNeedDaily",iq!==null && mtd!==null && rd!==null && rd>0 ? fmt.format((iq-mtd)/rd) : null);
+}
+["peakFront","peakDt","smAc","mdsGc","salesDtGc"].forEach(id=>$(id).addEventListener("input",updateSM));
+["threeIq","mtd","trendDays","targetDays","actualDays","remainingDays"].forEach(id=>$(id).addEventListener("input",updateOthers));
 
-      if (!acText || !hoursText || !gcText) return showError("Please enter AC, GC values, and Crew Total HR.");
-      const ac = Number(acText);
-      const hours = Number(hoursText);
-      const tokens = gcText.split(",").map(v => v.trim());
-
-      if (!Number.isFinite(ac) || ac < 0) return showError("AC must be a valid number greater than or equal to zero.");
-      if (!Number.isFinite(hours) || hours <= 0) return showError("Crew Total HR must be a number greater than zero.");
-      if (tokens.length > 16) return showError("Please enter no more than 16 GC numbers.");
-      if (tokens.some(v => v === "" || !Number.isFinite(Number(v)) || Number(v) < 0)) {
-        return showError("Check your GC list. Enter up to 16 valid, non-negative numbers separated by commas.");
-      }
-
-      const gc = tokens.reduce((sum, v) => sum + Number(v), 0);
-      const sales = ac * gc;
-      const labor = sales === 0 ? null : (hours * 68.75 / sales) * 100;
-      const gcpch = gc / hours;
-
-      $("totalGc").textContent = number.format(gc);
-      $("sales").textContent = money.format(sales);
-      $("labor").textContent = labor === null ? "N/A" : number.format(labor) + "%";
-      $("gcpch").textContent = number.format(gcpch);
-    }
-
-    function reset() {
-      ["ac", "hours", "gc"].forEach(id => $(id).value = "");
-      ["totalGc", "sales", "labor", "gcpch"].forEach(id => $(id).textContent = "—");
-      clearError();
-      $("ac").focus();
-    }
-    $("calculate").addEventListener("click", calculate);
-    $("reset").addEventListener("click", reset);
-    ["ac", "hours", "gc"].forEach(id => $(id).addEventListener("keydown", e => {
-      if (e.key === "Enter" && id !== "gc") calculate();
-      if (e.key === "Enter" && e.ctrlKey) calculate();
-    }));
-  </script>
-</body>
-</html>
+})();
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script></body></html>
